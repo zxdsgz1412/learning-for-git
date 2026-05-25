@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Focus Board</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="toolbar" aria-labelledby="app-title">
+        <div>
+          <p class="eyebrow">Today</p>
+          <h1 id="app-title">Focus Board</h1>
+        </div>
+
+        <div class="stats" aria-label="Task summary">
+          <span><strong id="total-count">0</strong> total</span>
+          <span><strong id="open-count">0</strong> open</span>
+          <span><strong id="done-count">0</strong> done</span>
+        </div>
+      </section>
+
+      <form class="task-form" id="task-form">
+        <label class="field">
+          <span>Task</span>
+          <input id="task-input" name="task" type="text" maxlength="80" autocomplete="off" placeholder="Ship one small thing">
+        </label>
+
+        <label class="field priority-field">
+          <span>Priority</span>
+          <select id="priority-input" name="priority">
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+        </label>
+
+        <button class="primary-action" type="submit">Add</button>
+      </form>
+
+      <section class="board" aria-label="Tasks">
+        <div class="board-header">
+          <div class="tabs" role="tablist" aria-label="Task filters">
+            <button class="tab is-active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="tab" type="button" data-filter="open" role="tab" aria-selected="false">Open</button>
+            <button class="tab" type="button" data-filter="done" role="tab" aria-selected="false">Done</button>
+          </div>
+
+          <button class="ghost-action" id="clear-done" type="button">Clear Done</button>
+        </div>
+
+        <ul class="task-list" id="task-list"></ul>
+        <p class="empty-state" id="empty-state" hidden>No tasks here.</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
